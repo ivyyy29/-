@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龜兔賽跑 - 事件卡抽卡器</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #2e4053;
+            font-size: 6vw;
+            margin: 20px;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 5vw;
+            margin: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .card {
+            margin-top: 20px;
+            padding: 25px;
+            border: 3px solid #2e4053;
+            border-radius: 15px;
+            background: #fff;
+            width: 80%;
+            max-width: 500px;
+            font-size: 5vw;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+        }
+        .emoji {
+            font-size: 12vw;
+            margin-bottom: 10px;
+        }
+        #log {
+            margin-top: 30px;
+            width: 85%;
+            max-width: 550px;
+            text-align: left;
+            background: #ffffffcc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        #log h2 {
+            font-size: 5vw;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #2e4053;
+        }
+        #log ul {
+            list-style-type: none;
+            padding-left: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        #log li {
+            margin: 5px 0;
+            font-size: 4vw;
+            padding: 5px 10px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐢 龜兔賽跑事件卡 🐇</h1>
+    <button onclick="drawCard()">抽一張事件卡</button>
+    <div id="card" class="card">
+        <p>請按下「抽一張事件卡」開始遊戲！</p>
+    </div>
+
+    <div id="log">
+        <h2>📜 抽卡紀錄</h2>
+        <ul id="logList"></ul>
+    </div>
+
+    <script>
+        const cards = [
+            "🚀 神速奔跑：前進 1D6 格。",
+            "🎲 再接再厲：立即再擲一次骰子並前進。",
+            "👬 幸運同行：自己前進 2 格，並選一位隊友也前進 2 格。",
+            "🔄 交換座位：與任意一名玩家交換位置。",
+            "🌉 跳躍捷徑：直接前進到前方最近的幸運格。",
+            "💪 強心針：免疫下一次的「偷懶」或「停留」效果。",
+            "🛡 幸運護盾：下次猜拳輸了也不會後退。",
+            "🎉 驚喜加速：直接前進 5 格。",
+            "😵 疲勞過度：跳過下一回合。",
+            "🤕 滑倒摔跤：後退 1D6 格。",
+            "💤 睡過頭：停在原地，下回合不能行動。",
+            "🎯 中陷阱：下次骰子點數減半（向下取整）。",
+            "👊 強制挑戰：與一名指定玩家猜拳，輸的人後退 2 格。",
+            "🌫 被迷惑了：後退到上一次經過的幸運格。",
+            "⛔ 意外阻礙：下一次行動只能擲 1 顆骰子（兔子也一樣）。",
+            "🪫 體力不支：停留 1 回合，並讓最近的一名對手前進 2 格。",
+            "🎡 命運轉盤：擲骰，奇數前進 3 格，偶數後退 3 格。",
+            "⚖ 團隊選擇：自己後退 2 格，換一位隊友前進 4 格。",
+            "🌪 颶風亂流：場上所有人擲骰，點數最高前進 4 格，最低後退 4 格。",
+            "❓ 神秘事件：抽取任意一名玩家的事件卡效果，立即複製。"
+        ];
+
+        function drawCard() {
+            const randomIndex = Math.floor(Math.random() * cards.length);
+            const cardText = cards[randomIndex];
+            document.getElementById("card").innerHTML =
+                "<p class='emoji'>" + cardText[0] + "</p><p>" + cardText + "</p>";
+            
+            // 新增到紀錄清單
+            const logList = document.getElementById("logList");
+            const newItem = document.createElement("li");
+            newItem.textContent = cardText;
+            logList.insertBefore(newItem, logList.firstChild);
+        }
+    </script>
+</body>
+</html>
